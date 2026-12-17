@@ -1,0 +1,22 @@
+name: ping
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        default: macarm-macos-26
+      matrix:
+        default: "[1]"
+jobs:
+  ping:
+    runs-on: ${{ inputs.label }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(inputs.matrix) }}
+    steps:
+      - name: first step
+        run: date -u +%FT%T.%NZ; sw_vers -productVersion; echo "runner=$RUNNER_NAME"
+      - uses: actions/checkout@v4
+      - name: toolchain
+        run: swift --version 2>&1 | head -1; xcodebuild -version | head -1
